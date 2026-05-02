@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL"
+  xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"
+  xmlns:dc="http://www.omg.org/spec/DD/20100524/DC"
+  xmlns:di="http://www.omg.org/spec/DD/20100524/DI"
+  xmlns:zeebe="http://camunda.org/schema/zeebe/1.0"
+  id="Definitions_weatherTemperatureLookup"
+  targetNamespace="http://camunda.org/examples/weather">
+  <bpmn:process id="weatherTemperatureLookup" name="Weather Temperature Lookup" isExecutable="true">
+    <bpmn:startEvent id="StartEvent_RequestTemperature" name="Request temperature">
+      <bpmn:outgoing>Flow_Start_To_FetchWeather</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:serviceTask id="ServiceTask_FetchSaoPauloWeather" name="Fetch Sao Paulo weather">
+      <bpmn:extensionElements>
+        <zeebe:taskDefinition type="fetch-sao-paulo-weather" />
+      </bpmn:extensionElements>
+      <bpmn:incoming>Flow_Start_To_FetchWeather</bpmn:incoming>
+      <bpmn:outgoing>Flow_FetchWeather_To_End</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="EndEvent_ReturnTemperature" name="Return temperature">
+      <bpmn:incoming>Flow_FetchWeather_To_End</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow_Start_To_FetchWeather" sourceRef="StartEvent_RequestTemperature" targetRef="ServiceTask_FetchSaoPauloWeather" />
+    <bpmn:sequenceFlow id="Flow_FetchWeather_To_End" sourceRef="ServiceTask_FetchSaoPauloWeather" targetRef="EndEvent_ReturnTemperature" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="BPMNDiagram_weatherTemperatureLookup">
+    <bpmndi:BPMNPlane id="BPMNPlane_weatherTemperatureLookup" bpmnElement="weatherTemperatureLookup">
+      <bpmndi:BPMNShape id="StartEvent_RequestTemperature_di" bpmnElement="StartEvent_RequestTemperature">
+        <dc:Bounds x="160" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="ServiceTask_FetchSaoPauloWeather_di" bpmnElement="ServiceTask_FetchSaoPauloWeather">
+        <dc:Bounds x="260" y="80" width="160" height="80" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="EndEvent_ReturnTemperature_di" bpmnElement="EndEvent_ReturnTemperature">
+        <dc:Bounds x="490" y="102" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_Start_To_FetchWeather_di" bpmnElement="Flow_Start_To_FetchWeather">
+        <di:waypoint x="196" y="120" />
+        <di:waypoint x="260" y="120" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow_FetchWeather_To_End_di" bpmnElement="Flow_FetchWeather_To_End">
+        <di:waypoint x="420" y="120" />
+        <di:waypoint x="490" y="120" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
